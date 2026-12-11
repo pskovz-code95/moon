@@ -1,0 +1,6 @@
+// Единственное место, где задаётся идентификатор приложения.
+// Для своего iPhone через iloader можно оставить как есть или заменить, например: com.ivanov.moon
+// Team ID нужен только для подписи в TestFlight. Для iloader оставьте пустым.
+
+PRODUCT_BUNDLE_IDENTIFIER = ru.pskovz.moon
+DEVELOPMENT_TEAM =

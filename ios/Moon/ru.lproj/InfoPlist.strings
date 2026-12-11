@@ -1,0 +1,4 @@
+/* Имя под иконкой на iPhone. В Info.plist оно латиницей для бесплатной подписи. */
+"CFBundleDisplayName" = "Луна";
+"CFBundleName" = "Moon";
+"NSLocationWhenInUseUsageDescription" = "Чтобы считать восход и заход Луны и Солнца для места, где вы находитесь. Координаты не покидают телефон.";

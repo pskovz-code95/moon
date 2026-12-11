@@ -1,0 +1,91 @@
+name: Unsigned IPA
+
+# Неподписанный IPA для iloader / AltStore / SideStore.
+# Платный Apple Developer Program не нужен.
+# Артефакт есть у каждого запуска. GitHub Release — только на теге v*.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  unsigned-ipa:
+    # timeout-minutes считает только время после выдачи раннера, не очередь.
+    # Пул macos-15-intel 10 декабря 2026 перестал выдавать машины (job снимается
+    # через 15 минут: «not acquired by Runner of type hosted»). Поэтому пробуем
+    # три пула параллельно; лишние job, которые так и не получили машину, GitHub
+    # сам снимает. continue-on-error, чтобы снятый дубль не красил весь запуск.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-26, macos-15]
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Ограничения бесплатной подписи
+        run: sh scripts/check-sideload-ready.sh
+
+      - name: Сборка без подписи
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios/Moon.xcodeproj \
+            -scheme Moon \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Упаковать Payload/*.app в IPA
+        id: ipa
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(awk -F' = ' '/MARKETING_VERSION/ { gsub(/;/, "", $2); print $2; exit }' ios/Moon.xcodeproj/project.pbxproj)"
+            if [ -z "$VERSION" ]; then
+              VERSION="${GITHUB_SHA::7}"
+            fi
+          fi
+          mkdir -p dist
+          IPA="dist/Moon-${VERSION}.ipa"
+          sh scripts/package-unsigned-ipa.sh "$RUNNER_TEMP/DerivedData" "$IPA"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "ipa_path=${IPA}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Moon-${{ steps.ipa.outputs.version }}-${{ matrix.runner }}
+          path: ${{ steps.ipa.outputs.ipa_path }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.ipa.outputs.ipa_path }}
+          generate_release_notes: true
+          body: |
+            Неподписанный IPA «Луны». Платный аккаунт Apple не нужен.
+            Установите через iloader своим Apple ID. Подпись бесплатного аккаунта живёт 7 дней.

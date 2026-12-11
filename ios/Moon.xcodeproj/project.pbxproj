@@ -1,0 +1,683 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		B8D1CC74C9CB61DC845324E5 /* Astronomy/Astronomy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D4858DDF8FD42573FBCA4DC5 /* Astronomy/Astronomy.swift */;
+		};
+
+		B33A0E4FF8019BC15394120F /* Astronomy/MoonCalendar.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1694B604640D5A870FDC80A8 /* Astronomy/MoonCalendar.swift */;
+		};
+
+		AD622B27D6285122A413F0F5 /* Astronomy/MoonTerms.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3ADFB48C018FD9F32C948A9C /* Astronomy/MoonTerms.swift */;
+		};
+
+		81077A0B15612FB4CAED2291 /* AppModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E64BD39E0B02396105877135 /* AppModel.swift */;
+		};
+
+		1992719EC25F837AA1728D34 /* AppSettings.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FF3DD38BBB1B5541C8C310BC /* AppSettings.swift */;
+		};
+
+		8343A2A723F3E7C48265D01D /* CalendarScreen.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 498AD71ED3E65C7BE4AD60E3 /* CalendarScreen.swift */;
+		};
+
+		6FCC645A19F21672F9DD369C /* DayScreen.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9CAB879BC2A3A7142ABDABB9 /* DayScreen.swift */;
+		};
+
+		D6366A059FF3C2411BB8D5D0 /* MoonApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EA32EA6E36436337379694E2 /* MoonApp.swift */;
+		};
+
+		5E6A32DF0673E7DC69078431 /* MoonView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6C8B4F3BC9F43663A8D2528A /* MoonView.swift */;
+		};
+
+		8FEAD084E8F0D6D24CE44D88 /* Places.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 56BE8C550173C74977A9E477 /* Places.swift */;
+		};
+
+		4DC63BA546E4B9E28CB84577 /* RootView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 745A86E9F4DE49FEA74DED85 /* RootView.swift */;
+		};
+
+		9C110C0BFF4E8AC9402F27DD /* RuFormat.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 377B8080A76E3B641C2AAFF7 /* RuFormat.swift */;
+		};
+
+		836AD195BA5984E2771EF7D1 /* SettingsScreen.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DFD33A38456BDD770CABB33A /* SettingsScreen.swift */;
+		};
+
+		7E1F056A54676D29E3599AC8 /* AstronomyTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34F42E3EADCF608EB40C3170 /* AstronomyTests.swift */;
+		};
+
+		6F527C627204BF6EBCF94105 /* LayoutSnapshotTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 03AE13815ADCEAD83BB67B02 /* LayoutSnapshotTests.swift */;
+		};
+
+		B11FBD8EF5D75314D31D3ABD /* TimeAndDateReference.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = A8B839CF4BF34911462B60EA /* TimeAndDateReference.swift */;
+		};
+
+		96822D89DA68C5FC1092D382 /* Assets.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = EF859102C2FD2AD04EE8CC14 /* Assets.xcassets */;
+		};
+
+		7ABB023A41A48F5E8BAED06D /* PrivacyInfo.xcprivacy in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 986C45BFD71CF257A54B246B /* PrivacyInfo.xcprivacy */;
+		};
+
+		9E98F163EB88F13CFECE15CF /* InfoPlist.strings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0358E90E01DC2C0FC06325A6 /* InfoPlist.strings */;
+		};
+
+		659BEEF51811D2D63FE7C2FA /* ru */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = ru;
+			path = ru.lproj/InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+
+		0358E90E01DC2C0FC06325A6 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				659BEEF51811D2D63FE7C2FA /* ru */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+
+		D4858DDF8FD42573FBCA4DC5 /* Astronomy/Astronomy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Astronomy/Astronomy.swift;
+			sourceTree = "<group>";
+		};
+
+		1694B604640D5A870FDC80A8 /* Astronomy/MoonCalendar.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Astronomy/MoonCalendar.swift;
+			sourceTree = "<group>";
+		};
+
+		3ADFB48C018FD9F32C948A9C /* Astronomy/MoonTerms.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Astronomy/MoonTerms.swift;
+			sourceTree = "<group>";
+		};
+
+		E64BD39E0B02396105877135 /* AppModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppModel.swift;
+			sourceTree = "<group>";
+		};
+
+		FF3DD38BBB1B5541C8C310BC /* AppSettings.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppSettings.swift;
+			sourceTree = "<group>";
+		};
+
+		498AD71ED3E65C7BE4AD60E3 /* CalendarScreen.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CalendarScreen.swift;
+			sourceTree = "<group>";
+		};
+
+		9CAB879BC2A3A7142ABDABB9 /* DayScreen.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DayScreen.swift;
+			sourceTree = "<group>";
+		};
+
+		EA32EA6E36436337379694E2 /* MoonApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MoonApp.swift;
+			sourceTree = "<group>";
+		};
+
+		6C8B4F3BC9F43663A8D2528A /* MoonView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MoonView.swift;
+			sourceTree = "<group>";
+		};
+
+		56BE8C550173C74977A9E477 /* Places.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Places.swift;
+			sourceTree = "<group>";
+		};
+
+		745A86E9F4DE49FEA74DED85 /* RootView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RootView.swift;
+			sourceTree = "<group>";
+		};
+
+		377B8080A76E3B641C2AAFF7 /* RuFormat.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RuFormat.swift;
+			sourceTree = "<group>";
+		};
+
+		DFD33A38456BDD770CABB33A /* SettingsScreen.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsScreen.swift;
+			sourceTree = "<group>";
+		};
+
+		34F42E3EADCF608EB40C3170 /* AstronomyTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AstronomyTests.swift;
+			sourceTree = "<group>";
+		};
+
+		03AE13815ADCEAD83BB67B02 /* LayoutSnapshotTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LayoutSnapshotTests.swift;
+			sourceTree = "<group>";
+		};
+
+		A8B839CF4BF34911462B60EA /* TimeAndDateReference.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TimeAndDateReference.swift;
+			sourceTree = "<group>";
+		};
+
+		1888CF7074D53168AF61F1BD /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+
+		986C45BFD71CF257A54B246B /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+
+		EF859102C2FD2AD04EE8CC14 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+
+		4DD62917ABDD348FC245B866 /* Shared.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Shared.xcconfig;
+			sourceTree = "<group>";
+		};
+
+		CFC58E9595B68287EE426FF8 /* Debug.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Debug.xcconfig;
+			sourceTree = "<group>";
+		};
+
+		1070F8CB19778748B243492A /* Release.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Release.xcconfig;
+			sourceTree = "<group>";
+		};
+
+		5278058837FFD3FFA6AE5B5E /* Moon.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Moon.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		4CBE4CBBF70CA4941E46EE5B /* MoonTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = MoonTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		CA44E4DC615D7BDE262E7FB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8D1CC74C9CB61DC845324E5 /* Astronomy/Astronomy.swift in Sources */,
+				B33A0E4FF8019BC15394120F /* Astronomy/MoonCalendar.swift in Sources */,
+				AD622B27D6285122A413F0F5 /* Astronomy/MoonTerms.swift in Sources */,
+				81077A0B15612FB4CAED2291 /* AppModel.swift in Sources */,
+				1992719EC25F837AA1728D34 /* AppSettings.swift in Sources */,
+				8343A2A723F3E7C48265D01D /* CalendarScreen.swift in Sources */,
+				6FCC645A19F21672F9DD369C /* DayScreen.swift in Sources */,
+				D6366A059FF3C2411BB8D5D0 /* MoonApp.swift in Sources */,
+				5E6A32DF0673E7DC69078431 /* MoonView.swift in Sources */,
+				8FEAD084E8F0D6D24CE44D88 /* Places.swift in Sources */,
+				4DC63BA546E4B9E28CB84577 /* RootView.swift in Sources */,
+				9C110C0BFF4E8AC9402F27DD /* RuFormat.swift in Sources */,
+				836AD195BA5984E2771EF7D1 /* SettingsScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		E95480CAE5DA3D429B7A8270 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		7E91AFE1F2A6C91FE9E88835 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96822D89DA68C5FC1092D382 /* Assets.xcassets in Resources */,
+				7ABB023A41A48F5E8BAED06D /* PrivacyInfo.xcprivacy in Resources */,
+				9E98F163EB88F13CFECE15CF /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		ADCB748604001DD7CC1FD588 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E1F056A54676D29E3599AC8 /* AstronomyTests.swift in Sources */,
+				6F527C627204BF6EBCF94105 /* LayoutSnapshotTests.swift in Sources */,
+				B11FBD8EF5D75314D31D3ABD /* TimeAndDateReference.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		9E45E902F127B5C3BC9860C8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		7E137D686AD550C6A87C94D3 /* Moon */ = {
+			isa = PBXGroup;
+			children = (
+				D4858DDF8FD42573FBCA4DC5 /* Astronomy/Astronomy.swift */,
+				1694B604640D5A870FDC80A8 /* Astronomy/MoonCalendar.swift */,
+				3ADFB48C018FD9F32C948A9C /* Astronomy/MoonTerms.swift */,
+				E64BD39E0B02396105877135 /* AppModel.swift */,
+				FF3DD38BBB1B5541C8C310BC /* AppSettings.swift */,
+				498AD71ED3E65C7BE4AD60E3 /* CalendarScreen.swift */,
+				9CAB879BC2A3A7142ABDABB9 /* DayScreen.swift */,
+				EA32EA6E36436337379694E2 /* MoonApp.swift */,
+				6C8B4F3BC9F43663A8D2528A /* MoonView.swift */,
+				56BE8C550173C74977A9E477 /* Places.swift */,
+				745A86E9F4DE49FEA74DED85 /* RootView.swift */,
+				377B8080A76E3B641C2AAFF7 /* RuFormat.swift */,
+				DFD33A38456BDD770CABB33A /* SettingsScreen.swift */,
+				1888CF7074D53168AF61F1BD /* Info.plist */,
+				986C45BFD71CF257A54B246B /* PrivacyInfo.xcprivacy */,
+				EF859102C2FD2AD04EE8CC14 /* Assets.xcassets */,
+				0358E90E01DC2C0FC06325A6 /* InfoPlist.strings */,
+			);
+			path = Moon;
+			sourceTree = "<group>";
+		};
+
+		9796D8762E8224DA9BD88934 /* MoonTests */ = {
+			isa = PBXGroup;
+			children = (
+				34F42E3EADCF608EB40C3170 /* AstronomyTests.swift */,
+				03AE13815ADCEAD83BB67B02 /* LayoutSnapshotTests.swift */,
+				A8B839CF4BF34911462B60EA /* TimeAndDateReference.swift */,
+			);
+			path = MoonTests;
+			sourceTree = "<group>";
+		};
+
+		F13229A0C633972189ADEED9 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4DD62917ABDD348FC245B866 /* Shared.xcconfig */,
+				CFC58E9595B68287EE426FF8 /* Debug.xcconfig */,
+				1070F8CB19778748B243492A /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+
+		8CEAE136ED611AA494475951 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5278058837FFD3FFA6AE5B5E /* Moon.app */,
+				4CBE4CBBF70CA4941E46EE5B /* MoonTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		95E12E919A34FEF69EF364C4 = {
+			isa = PBXGroup;
+			children = (
+				7E137D686AD550C6A87C94D3 /* Moon */,
+				9796D8762E8224DA9BD88934 /* MoonTests */,
+				F13229A0C633972189ADEED9 /* Config */,
+				8CEAE136ED611AA494475951 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+
+		056C8A2FDFC5F539977A0F95 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E34348BFB8E71955610E59C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 997A89DC5440A0C489D103BA;
+			remoteInfo = Moon;
+		};
+
+		600F686D76AF2D2AEB26CE9E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 997A89DC5440A0C489D103BA /* Moon */;
+			targetProxy = 056C8A2FDFC5F539977A0F95 /* PBXContainerItemProxy */;
+		};
+
+		7A2290362BDAB5DB9149432D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+			};
+			name = Debug;
+		};
+
+		EA3BD30876F6EBA8D7E1B462 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+
+		2F9C7FC18F474F6EDED2D7F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CFC58E9595B68287EE426FF8 /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Moon/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_NAME = Moon;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+
+		B42A986393A59A8F3475CA0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1070F8CB19778748B243492A /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Moon/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_NAME = Moon;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+
+		B79A39DA96B0BA83DBE80455 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.pskovz.moon.tests;
+				PRODUCT_NAME = MoonTests;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Moon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Moon";
+			};
+			name = Debug;
+		};
+
+		C2ADD12EBB3394559B7B1B04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.pskovz.moon.tests;
+				PRODUCT_NAME = MoonTests;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Moon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Moon";
+			};
+			name = Release;
+		};
+
+		878C454DB1B4DCE7D654ADE2 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A2290362BDAB5DB9149432D /* Debug */,
+				EA3BD30876F6EBA8D7E1B462 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		E995149FBA0CC1954B15728F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F9C7FC18F474F6EDED2D7F5 /* Debug */,
+				B42A986393A59A8F3475CA0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		2D2FCD25C3A042DF61E98914 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B79A39DA96B0BA83DBE80455 /* Debug */,
+				C2ADD12EBB3394559B7B1B04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		997A89DC5440A0C489D103BA /* Moon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E995149FBA0CC1954B15728F;
+			buildPhases = (
+				CA44E4DC615D7BDE262E7FB0 /* Sources */,
+				E95480CAE5DA3D429B7A8270 /* Frameworks */,
+				7E91AFE1F2A6C91FE9E88835 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Moon;
+			productName = Moon;
+			productReference = 5278058837FFD3FFA6AE5B5E /* Moon.app */;
+			productType = "com.apple.product-type.application";
+		};
+
+		12BDD99132B8E51AE82A34D1 /* MoonTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2D2FCD25C3A042DF61E98914;
+			buildPhases = (
+				ADCB748604001DD7CC1FD588 /* Sources */,
+				9E45E902F127B5C3BC9860C8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				600F686D76AF2D2AEB26CE9E /* PBXTargetDependency */,
+			);
+			name = MoonTests;
+			productName = MoonTests;
+			productReference = 4CBE4CBBF70CA4941E46EE5B /* MoonTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+
+		9E34348BFB8E71955610E59C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					997A89DC5440A0C489D103BA = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 878C454DB1B4DCE7D654ADE2;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				en,
+				Base,
+			);
+			mainGroup = 95E12E919A34FEF69EF364C4;
+			productRefGroup = 8CEAE136ED611AA494475951;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				997A89DC5440A0C489D103BA /* Moon */,
+				12BDD99132B8E51AE82A34D1 /* MoonTests */,
+			);
+		};
+
+	};
+	rootObject = 9E34348BFB8E71955610E59C /* Project object */;
+}
