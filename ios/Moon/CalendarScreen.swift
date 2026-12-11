@@ -141,7 +141,7 @@ struct CalendarScreen: View {
             return CalendarCellData(
                 id: i, day: d, number: "\(d.day)", caption: nil,
                 elongation: Astro.phaseAngle(at: noon),
-                phase: cal.principalPhase(on: noon),
+                phase: cal.principalPhase(on: noon)?.phase,
                 inCurrentMonth: d.month == m.month
             )
         }
@@ -170,7 +170,7 @@ struct CalendarScreen: View {
             cells.append(CalendarCellData(
                 id: i, day: d, number: "\(number)", caption: fmt.shortDate(noon),
                 elongation: Astro.phaseAngle(at: noon),
-                phase: cal.principalPhase(on: noon),
+                phase: cal.principalPhase(on: noon)?.phase,
                 inCurrentMonth: noon >= month.start && noon < month.end
             ))
             d = d.adding(days: 1, calendar: calendar)
