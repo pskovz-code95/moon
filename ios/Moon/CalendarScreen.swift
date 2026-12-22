@@ -5,7 +5,6 @@ struct CalendarCellData: Identifiable {
     let id: Int
     let day: DayKey
     let number: String
-    let caption: String?
     let elongation: Double
     let phase: PrincipalPhase?
     let inCurrentMonth: Bool
@@ -19,7 +18,6 @@ struct CalendarScreen: View {
         let cal = settings.moonCalendar
         let calendar = cal.calendar
         let fmt = RuFormat(timeZone: cal.timeZone)
-        let lunar = model.mode == .lunar
         let today = model.today(calendar)
 
         VStack(spacing: 0) {
@@ -31,19 +29,12 @@ struct CalendarScreen: View {
                     .background(RoundedRectangle(cornerRadius: 7).fill(Color(white: 0.3)))
                     .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color.white.opacity(0.18)))
                 ),
-                title: model.mode.title,
+                title: "Календарь",
                 onPrevious: { page(-1, cal) },
                 onNext: { page(1, cal) }
             )
-            if lunar {
-                let data = lunarCells(cal, fmt)
-                header(data.title, subtitle: data.subtitle)
-                grid(data.cells, rows: max(4, Int((Double(data.cells.count) / 7).rounded(.up))), today: today, weekdays: nil)
-            } else {
-                let cells = gregorianCells(cal)
-                header(fmt.monthTitle(model.shownMonth.noon(calendar)), subtitle: nil)
-                grid(cells, rows: 6, today: today, weekdays: RuWords.weekdays)
-            }
+            header(fmt.monthTitle(model.shownMonth.noon(calendar)))
+            grid(gregorianCells(cal), rows: 6, today: today)
         }
         .contentShape(Rectangle())
         .gesture(
@@ -55,36 +46,27 @@ struct CalendarScreen: View {
         )
     }
 
-    private func header(_ title: String, subtitle: String?) -> some View {
-        VStack(spacing: 1) {
-            Text(title)
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(.white)
-            if let subtitle {
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .padding(.vertical, 6)
-        .accessibilityAddTraits(.isHeader)
+    private func header(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 17, weight: .bold))
+            .foregroundStyle(.white)
+            .padding(.vertical, 6)
+            .accessibilityAddTraits(.isHeader)
     }
 
-    private func grid(_ cells: [CalendarCellData], rows: Int, today: DayKey, weekdays: [String]?) -> some View {
+    private func grid(_ cells: [CalendarCellData], rows: Int, today: DayKey) -> some View {
         GeometryReader { g in
             let spacing: CGFloat = 3
-            let headerH: CGFloat = weekdays == nil ? 0 : 18
+            let headerH: CGFloat = 18
             let w = (g.size.width - spacing * 8) / 7
             let h = (g.size.height - headerH - spacing * CGFloat(rows + 1)) / CGFloat(rows)
             VStack(spacing: spacing) {
-                if let weekdays {
-                    HStack(spacing: spacing) {
-                        ForEach(Array(weekdays.enumerated()), id: \.offset) { i, d in
-                            Text(d)
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundStyle(i >= 5 ? Color(red: 1, green: 0.55, blue: 0.5) : Color.white.opacity(0.6))
-                                .frame(width: w, height: headerH)
-                        }
+                HStack(spacing: spacing) {
+                    ForEach(Array(RuWords.weekdays.enumerated()), id: \.offset) { i, d in
+                        Text(d)
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(i >= 5 ? Color(red: 1, green: 0.55, blue: 0.5) : Color.white.opacity(0.6))
+                            .frame(width: w, height: headerH)
                     }
                 }
                 ForEach(0..<rows, id: \.self) { r in
@@ -119,11 +101,7 @@ struct CalendarScreen: View {
     private func page(_ n: Int, _ cal: MoonCalendar) {
         let calendar = cal.calendar
         withAnimation(.easeInOut(duration: 0.2)) {
-            if model.mode == .lunar {
-                model.lunarAnchor = model.lunarAnchor.adding(days: n * 30, calendar: calendar)
-            } else {
-                model.shownMonth = model.shownMonth.addingMonths(n, calendar: calendar)
-            }
+            model.shownMonth = model.shownMonth.addingMonths(n, calendar: calendar)
         }
     }
 
@@ -139,45 +117,12 @@ struct CalendarScreen: View {
             let d = start.adding(days: i, calendar: calendar)
             let noon = d.noon(calendar)
             return CalendarCellData(
-                id: i, day: d, number: "\(d.day)", caption: nil,
+                id: i, day: d, number: "\(d.day)",
                 elongation: Astro.phaseAngle(at: noon),
                 phase: cal.principalPhase(on: noon)?.phase,
                 inCurrentMonth: d.month == m.month
             )
         }
-    }
-
-    /// Лунный месяц от новолуния до новолуния: крупно номер лунных суток в полдень, мелко дата.
-    private func lunarCells(_ cal: MoonCalendar, _ fmt: RuFormat) -> (title: String, subtitle: String, cells: [CalendarCellData]) {
-        let calendar = cal.calendar
-        let month = cal.lunarMonth(containing: model.lunarAnchor.noon(calendar))
-        let firstDay = DayKey(month.start, calendar: calendar)
-        let lastDay = DayKey(month.end, calendar: calendar)
-        let rises = Astro.crossings(.moon, from: month.start, to: month.end.addingTimeInterval(86400), at: cal.place).rises
-        var cells: [CalendarCellData] = []
-        var d = firstDay
-        var i = 0
-        while d <= lastDay && i < 32 {
-            let noon = d.noon(calendar)
-            var number: Int
-            if noon < month.start {
-                number = cal.lunarDay(at: noon).number
-            } else if noon >= month.end {
-                number = 1 + rises.filter { $0 > month.end && $0 <= noon }.count
-            } else {
-                number = 1 + rises.filter { $0 > month.start && $0 <= noon }.count
-            }
-            cells.append(CalendarCellData(
-                id: i, day: d, number: "\(number)", caption: fmt.shortDate(noon),
-                elongation: Astro.phaseAngle(at: noon),
-                phase: cal.principalPhase(on: noon)?.phase,
-                inCurrentMonth: noon >= month.start && noon < month.end
-            ))
-            d = d.adding(days: 1, calendar: calendar)
-            i += 1
-        }
-        let subtitle = "\(fmt.dayMonthYear(month.start)) — \(fmt.dayMonthYear(month.end)), новолуние в \(fmt.time(month.start))"
-        return ("Лунный месяц", subtitle, cells)
     }
 }
 
@@ -204,25 +149,18 @@ struct DayCell: View {
                             .padding(.top, 3)
                     }
                     Spacer(minLength: 0)
-                    VStack(alignment: .trailing, spacing: 0) {
-                        Text(data.number)
-                            .font(.system(size: max(11, min(w * 0.36, h * 0.24)), weight: .bold))
-                        if let caption = data.caption {
-                            Text(caption)
-                                .font(.system(size: max(7, min(w * 0.17, 11)), weight: .medium))
-                                .opacity(0.75)
-                        }
-                    }
-                    .foregroundStyle(data.inCurrentMonth ? Color.white : Color.white.opacity(0.32))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    Text(data.number)
+                        .font(.system(size: max(11, min(w * 0.36, h * 0.24)), weight: .bold))
+                        .foregroundStyle(data.inCurrentMonth ? Color.white : Color.white.opacity(0.32))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                 }
                 .padding(.horizontal, max(3, w * 0.07))
                 .padding(.top, 1)
-                MoonView(elongation: data.elongation, earthshine: 0.14)
+                MoonView(elongation: data.elongation, earthshine: 0.16, isThumbnail: true)
                     .frame(width: moon, height: moon)
                     .opacity(data.inCurrentMonth ? 1 : 0.55)
-                    .position(x: w / 2, y: h - moon / 2 - max(2, h * 0.04))
+                    .position(x: w / 2, y: h - moon / 2 - max(5, h * 0.085))
             }
             .frame(width: w, height: h)
         }

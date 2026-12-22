@@ -38,20 +38,13 @@ struct DayKey: Hashable, Comparable {
     }
 }
 
-/// Состояние экранов: режим, выбранный день, открыт ли экран дня и большая Луна.
+/// Состояние экранов: выбранный день, открыт ли экран дня и большая Луна.
 @Observable
 final class AppModel {
-    enum Mode: String { case gregorian, lunar
-        var title: String { self == .gregorian ? "Григорианский" : "Лунный месяц" }
-    }
-
-    var mode: Mode = .gregorian
     /// Выбранный день — он подсвечен зелёным. По умолчанию сегодня.
     var selected: DayKey
-    /// Любой день показанного григорианского месяца.
+    /// Любой день показанного месяца.
     var shownMonth: DayKey
-    /// День внутри показанного лунного месяца.
-    var lunarAnchor: DayKey
     var showingDay = false
     var showingBigMoon = false
     var showingDatePicker = false
@@ -66,7 +59,6 @@ final class AppModel {
         let today = DayKey(now, calendar: calendar)
         selected = today
         shownMonth = today
-        lunarAnchor = today
     }
 
     func tick() {
@@ -78,7 +70,6 @@ final class AppModel {
     func select(_ day: DayKey) {
         selected = day
         shownMonth = day
-        lunarAnchor = day
     }
 
     func goToToday(_ calendar: Calendar) {

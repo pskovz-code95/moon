@@ -116,8 +116,6 @@ final class AstronomyTests: XCTestCase {
         XCTAssertEqual(days.map(\.number).suffix(2), [1, 2])
         XCTAssertEqual(cal.lunarDay(at: date(2026, 12, 9, 12)).number, 2)
         XCTAssertEqual(cal.lunarDay(at: date(2026, 12, 9, 5)).number, 1)
-        let month = cal.lunarMonth(containing: date(2026, 12, 20))
-        XCTAssertEqual(month.end.timeIntervalSince(month.start) / 86400, 29.5, accuracy: 0.5)
     }
 
     func testTimeZoneMovesDayBoundaries() {

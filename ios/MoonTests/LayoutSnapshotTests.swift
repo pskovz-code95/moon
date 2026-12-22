@@ -67,7 +67,7 @@ final class LayoutSnapshotTests: XCTestCase {
 
     @MainActor
     func testScreensOnAllPhones() throws {
-        enum Kind: String, CaseIterable { case calendar, lunar, day, bigmoon, settings }
+        enum Kind: String, CaseIterable { case calendar, day, bigmoon, settings }
         for screen in screens {
             for kind in Kind.allCases {
                 let (model, settings) = makeState()
@@ -75,9 +75,6 @@ final class LayoutSnapshotTests: XCTestCase {
                 switch kind {
                 case .calendar:
                     model.select(DayKey(year: 2026, month: 12, day: 3))
-                case .lunar:
-                    model.select(DayKey(year: 2026, month: 12, day: 11))
-                    model.mode = .lunar
                 case .day:
                     model.select(DayKey(year: 2026, month: 12, day: 4))
                     model.showingDay = true

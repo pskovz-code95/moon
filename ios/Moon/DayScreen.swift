@@ -17,7 +17,7 @@ struct DayScreen: View {
 
         VStack(spacing: 0) {
             TopBar(
-                leading: AnyView(BackButton(title: model.mode.title) {
+                leading: AnyView(BackButton(title: "Календарь") {
                     withAnimation(.easeInOut(duration: 0.25)) {
                         model.showingBigMoon = false
                         model.showingDay = false

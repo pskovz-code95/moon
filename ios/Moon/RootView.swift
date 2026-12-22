@@ -13,7 +13,7 @@ enum Theme {
     static let sunArc = Color(red: 0.98, green: 0.55, blue: 0.13)
 }
 
-/// Корневой экран: календарь или день, снизу переключатель «Лунный месяц / Григорианский».
+/// Корневой экран: календарь или день, снизу «Сегодня» и настройки.
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppSettings.self) private var settings
@@ -139,7 +139,7 @@ struct BackButton: View {
     }
 }
 
-/// Нижняя панель: «Лунный месяц / Григорианский» и шестерёнка настроек.
+/// Нижняя панель: «Сегодня» и шестерёнка настроек.
 struct BottomBar: View {
     @Environment(AppModel.self) private var model
     @Environment(AppSettings.self) private var settings
@@ -153,18 +153,12 @@ struct BottomBar: View {
                 }
             } label: {
                 Text("Сегодня")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .frame(width: 76, height: 44)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .padding(.horizontal, 16)
+                    .frame(height: 44)
             }
             .buttonStyle(.plain)
-            Spacer(minLength: 0)
-            HStack(spacing: 2) {
-                segment(.lunar)
-                segment(.gregorian)
-            }
-            .padding(2)
-            .background(Capsule().fill(Color.black.opacity(0.45)))
             Spacer(minLength: 0)
             Button {
                 model.showingSettings = true
@@ -172,7 +166,7 @@ struct BottomBar: View {
                 Image(systemName: "gearshape.fill")
                     .font(.system(size: 19))
                     .foregroundStyle(.white.opacity(0.9))
-                    .frame(width: 76, height: 44)
+                    .frame(width: 56, height: 44)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Настройки")
@@ -180,30 +174,5 @@ struct BottomBar: View {
         .padding(.vertical, 4)
         .background(Theme.bar.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Rectangle().fill(Color.black).frame(height: 1) }
-    }
-
-    private func segment(_ m: AppModel.Mode) -> some View {
-        let on = model.mode == m
-        return Button {
-            withAnimation(.easeInOut(duration: 0.2)) {
-                if model.mode != m {
-                    model.mode = m
-                    model.lunarAnchor = model.selected
-                    model.shownMonth = model.selected
-                }
-                model.showingDay = false
-                model.showingBigMoon = false
-            }
-        } label: {
-            Text(m.title)
-                .font(.system(size: 13, weight: on ? .bold : .medium))
-                .foregroundStyle(on ? Color.white : Color.white.opacity(0.55))
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .padding(.horizontal, 10)
-                .frame(height: 32)
-                .background(Capsule().fill(on ? Color(white: 0.32) : Color.clear))
-        }
-        .buttonStyle(.plain)
     }
 }

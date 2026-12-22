@@ -1,24 +1,56 @@
 import SwiftUI
 
-/// Луна в нужной фазе: снимок NASA (полнолуние) и тень с мягким терминатором.
+/// Луна в нужной фазе: текстура высокого разрешения (2048×2048, NASA LRO 8K + рельеф LOLA)
+/// с освещением кратеров со стороны Солнца и тенью с мягким терминатором.
 /// Неосвещённая часть чуть видна — как пепельный свет на референсе.
 struct MoonView: View {
     /// Элонгация, градусы: 0 — новолуние, 180 — полнолуние.
     var elongation: Double
     /// Сколько текстуры просвечивает сквозь тень (пепельный свет).
     var earthshine: Double = 0.18
+    /// Для миниатюр календаря — специальная чёткая версия с усиленным микроконтрастом кратеров.
+    var isThumbnail: Bool = false
+
+    private var normalizedElongation: Double {
+        let r = elongation.truncatingRemainder(dividingBy: 360)
+        return r < 0 ? r + 360 : r
+    }
+
+    /// Плавное смешивание текстуры полнолуния около 180° с боковым рельефом (растущая/убывающая).
+    private var fullBlend: Double {
+        let d = abs(normalizedElongation - 180)
+        if d <= 12 { return 1 }
+        if d >= 28 { return 0 }
+        return (28 - d) / 16
+    }
 
     var body: some View {
+        let e = normalizedElongation
+        let sideName = isThumbnail
+            ? (e < 180 ? "MoonThumbWaxing" : "MoonThumbWaning")
+            : (e < 180 ? "MoonWaxing" : "MoonWaning")
+        let fullName = isThumbnail ? "MoonThumbFull" : "MoonFull"
+        let blend = fullBlend
+
         GeometryReader { g in
             let s = min(g.size.width, g.size.height)
             ZStack {
-                Image("MoonDisc")
-                    .resizable()
-                    .interpolation(.high)
-                    .aspectRatio(1, contentMode: .fit)
-                MoonShadow(elongation: elongation)
+                if blend < 1 {
+                    Image(sideName)
+                        .resizable()
+                        .interpolation(.high)
+                        .aspectRatio(1, contentMode: .fit)
+                }
+                if blend > 0 {
+                    Image(fullName)
+                        .resizable()
+                        .interpolation(.high)
+                        .aspectRatio(1, contentMode: .fit)
+                        .opacity(blend)
+                }
+                MoonShadow(elongation: e)
                     .fill(Color(red: 0.01, green: 0.012, blue: 0.03).opacity(1 - earthshine))
-                    .blur(radius: max(0.5, s * 0.012))
+                    .blur(radius: max(isThumbnail ? 0.4 : 0.6, s * (isThumbnail ? 0.010 : 0.012)))
             }
             .frame(width: s, height: s)
             .clipShape(Circle())
@@ -37,7 +69,8 @@ struct MoonShadow: Shape {
     func path(in rect: CGRect) -> Path {
         let r = min(rect.width, rect.height) / 2 * 1.04
         let cx = rect.midX, cy = rect.midY
-        let e = elongation.truncatingRemainder(dividingBy: 360) + (elongation < 0 ? 360 : 0)
+        let raw = elongation.truncatingRemainder(dividingBy: 360)
+        let e = raw < 0 ? raw + 360 : raw
         let c = cos(e * .pi / 180)
         let waxing = e < 180
         var p = Path()

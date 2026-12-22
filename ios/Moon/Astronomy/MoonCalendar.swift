@@ -140,10 +140,4 @@ public struct MoonCalendar: Sendable {
         )
     }
 
-    /// Новолуния, ограничивающие лунный месяц, в котором лежит date.
-    public func lunarMonth(containing date: Date) -> (start: Date, end: Date) {
-        let start = Astro.previousPhase(0, before: date)
-        let end = Astro.nextPhase(0, after: start.addingTimeInterval(3600))
-        return (start, end)
-    }
 }

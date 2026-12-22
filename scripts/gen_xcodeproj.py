@@ -397,7 +397,7 @@ def main() -> None:
 \t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 \t\t\t\tASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
-\t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tCURRENT_PROJECT_VERSION = 2;
 \t\t\t\tENABLE_PREVIEWS = YES;
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = Moon/Info.plist;
@@ -405,7 +405,7 @@ def main() -> None:
 \t\t\t\t\t"$(inherited)",
 \t\t\t\t\t"@executable_path/Frameworks",
 \t\t\t\t);
-\t\t\t\tMARKETING_VERSION = 0.1.0;
+\t\t\t\tMARKETING_VERSION = 0.1.1;
 \t\t\t\tPRODUCT_NAME = Moon;
 \t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 \t\t\t\tSUPPORTS_MACCATALYST = NO;
@@ -437,7 +437,7 @@ def main() -> None:
     test_settings = """
 \t\t\t\tBUNDLE_LOADER = "$(TEST_HOST)";
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
-\t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tCURRENT_PROJECT_VERSION = 2;
 \t\t\t\tGENERATE_INFOPLIST_FILE = YES;
 \t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 17.0;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = (
@@ -445,7 +445,7 @@ def main() -> None:
 \t\t\t\t\t"@executable_path/Frameworks",
 \t\t\t\t\t"@loader_path/Frameworks",
 \t\t\t\t);
-\t\t\t\tMARKETING_VERSION = 0.1.0;
+\t\t\t\tMARKETING_VERSION = 0.1.1;
 \t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = ru.pskovz.moon.tests;
 \t\t\t\tPRODUCT_NAME = MoonTests;
 \t\t\t\tSDKROOT = iphoneos;
